@@ -1,4 +1,10 @@
 (function () {
+  const GH_OWNER = 'hovo777888';
+  const GH_REPO = 'taxiartsakh';
+  const GH_BRANCH = 'main';
+  const CONFIG_PATH = 'data/site-config.json';
+  const STORAGE_KEY = 'ap_admin_session_v1';
+
   const DEFAULT_CONFIG = {
     contacts: {
       phone: '+79330931313',
@@ -19,7 +25,20 @@
     team: []
   };
 
+  let session = { loginName: '', token: '', ghUser: '' };
   let state = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+  let toastTimer = null;
+
+  const loginScreen = document.getElementById('login-screen');
+  const adminApp = document.getElementById('admin-app');
+  const loginForm = document.getElementById('login-form');
+  const loginUserInput = document.getElementById('login-user');
+  const loginTokenInput = document.getElementById('login-token');
+  const loginRemember = document.getElementById('login-remember');
+  const loginStatus = document.getElementById('login-status');
+  const btnLogin = document.getElementById('btn-login');
+  const sessionUserEl = document.getElementById('session-user');
+  const globalToast = document.getElementById('global-toast');
 
   const els = {
     phone: document.getElementById('c-phone'),
@@ -36,37 +55,140 @@
     zoom: document.getElementById('c-zoom'),
     teamList: document.getElementById('team-list'),
     jsonPreview: document.getElementById('json-preview'),
-    status: document.getElementById('status-box'),
-    ghOwner: document.getElementById('gh-owner'),
-    ghRepo: document.getElementById('gh-repo'),
-    ghBranch: document.getElementById('gh-branch'),
-    ghToken: document.getElementById('gh-token')
+    status: document.getElementById('status-box')
   };
 
-  // Restore saved GitHub prefs (local only)
-  try {
-    const savedGh = JSON.parse(localStorage.getItem('ap_admin_gh') || '{}');
-    if (savedGh.owner) els.ghOwner.value = savedGh.owner;
-    if (savedGh.repo) els.ghRepo.value = savedGh.repo;
-    if (savedGh.branch) els.ghBranch.value = savedGh.branch;
-    if (savedGh.token) els.ghToken.value = savedGh.token;
-  } catch (_) {}
+  function showToast(msg, type) {
+    globalToast.textContent = msg;
+    globalToast.className = 'global-toast show ' + (type || 'info');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      globalToast.classList.remove('show');
+    }, 4200);
+  }
 
-  function saveGhPrefs() {
+  function setStatus(el, msg, type) {
+    el.textContent = msg;
+    el.className = 'status show ' + (type || 'info');
+  }
+
+  function ghHeaders(token) {
+    return {
+      Authorization: 'Bearer ' + token,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+  }
+
+  function toBase64Utf8(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  function fromBase64Utf8(b64) {
+    return decodeURIComponent(escape(atob(b64.replace(/\s+/g, ''))));
+  }
+
+  async function verifyGitHubToken(token) {
+    const userRes = await fetch('https://api.github.com/user', {
+      headers: ghHeaders(token)
+    });
+    if (!userRes.ok) {
+      throw new Error('GitHub Token-ը սխալ է կամ ժամկետանց է։');
+    }
+    const user = await userRes.json();
+
+    const repoRes = await fetch(
+      'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO,
+      { headers: ghHeaders(token) }
+    );
+    if (!repoRes.ok) {
+      throw new Error('Այս Token-ը հասանելիություն չունի ' + GH_OWNER + '/' + GH_REPO + ' պահոցին։');
+    }
+    const repo = await repoRes.json();
+    if (!repo.permissions || !repo.permissions.push) {
+      throw new Error('Token-ին անհրաժեշտ է գրելու իրավունք (repo / Contents: Read and write)։');
+    }
+    return user.login || GH_OWNER;
+  }
+
+  function saveSession(remember) {
+    const data = JSON.stringify(session);
     try {
-      localStorage.setItem('ap_admin_gh', JSON.stringify({
-        owner: els.ghOwner.value.trim(),
-        repo: els.ghRepo.value.trim(),
-        branch: els.ghBranch.value.trim(),
-        token: els.ghToken.value.trim()
-      }));
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+      if (remember) {
+        localStorage.setItem(STORAGE_KEY, data);
+      } else {
+        sessionStorage.setItem(STORAGE_KEY, data);
+      }
     } catch (_) {}
   }
 
-  function showStatus(msg, type) {
-    els.status.textContent = msg;
-    els.status.className = 'status show ' + (type || 'info');
+  function clearSession() {
+    session = { loginName: '', token: '', ghUser: '' };
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch (_) {}
   }
+
+  function getSavedSession() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.token ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function enterApp() {
+    loginScreen.classList.add('hidden');
+    adminApp.classList.remove('hidden');
+    sessionUserEl.textContent = 'Մուտք է գործել՝ ' + session.loginName + ' (GitHub: ' + session.ghUser + ')';
+    loadConfigFromGitHub();
+  }
+
+  function showLogin() {
+    adminApp.classList.add('hidden');
+    loginScreen.classList.remove('hidden');
+    loginTokenInput.value = '';
+  }
+
+  loginForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const loginName = loginUserInput.value.trim();
+    const token = loginTokenInput.value.trim();
+    if (!loginName || !token) {
+      setStatus(loginStatus, 'Լրացրու լոգինն ու GitHub Token-ը։', 'err');
+      return;
+    }
+
+    btnLogin.disabled = true;
+    btnLogin.textContent = 'Ստուգում եմ...';
+    setStatus(loginStatus, 'Ստուգում եմ մուտքը GitHub-ի միջոցով...', 'info');
+
+    try {
+      const ghUser = await verifyGitHubToken(token);
+      session = { loginName: loginName, token: token, ghUser: ghUser };
+      saveSession(loginRemember.checked);
+      loginStatus.className = 'status';
+      enterApp();
+      showToast('Բարի գալուստ, ' + loginName + '։ Միացված է GitHub-ին։', 'ok');
+    } catch (err) {
+      setStatus(loginStatus, err.message, 'err');
+    } finally {
+      btnLogin.disabled = false;
+      btnLogin.textContent = 'Մուտք գործել';
+    }
+  });
+
+  document.getElementById('btn-logout').addEventListener('click', function () {
+    clearSession();
+    showLogin();
+    showToast('Դուրս եկար ադմին պանելից։', 'info');
+  });
 
   function photoPreviewSrc(photo) {
     if (!photo) return '../../../images/director.jpg';
@@ -75,7 +197,7 @@
   }
 
   function syncInputsFromState() {
-    const c = state.contacts;
+    const c = state.contacts || {};
     els.phone.value = c.phone || '';
     els.phoneDisplay.value = c.phoneDisplay || '';
     els.maxPhone.value = c.maxPhone || '';
@@ -140,8 +262,7 @@
         const canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
         callback(canvas.toDataURL('image/jpeg', 0.84));
       };
       img.src = ev.target.result;
@@ -151,7 +272,7 @@
 
   function renderTeam() {
     els.teamList.innerHTML = '';
-    if (!state.team.length) {
+    if (!Array.isArray(state.team) || !state.team.length) {
       const empty = document.createElement('p');
       empty.className = 'panel-sub';
       empty.textContent = 'Թիմի ցուցակը դատարկ է․ սեղմիր «+ Ավելացնել աշխատակից»։';
@@ -230,7 +351,6 @@
       btnUp.textContent = '↑ Վերև';
       btnUp.disabled = idx === 0;
       btnUp.addEventListener('click', function () {
-        if (idx === 0) return;
         const tmp = state.team[idx - 1];
         state.team[idx - 1] = state.team[idx];
         state.team[idx] = tmp;
@@ -244,7 +364,6 @@
       btnDown.textContent = '↓ Ներքև';
       btnDown.disabled = idx === state.team.length - 1;
       btnDown.addEventListener('click', function () {
-        if (idx >= state.team.length - 1) return;
         const tmp = state.team[idx + 1];
         state.team[idx + 1] = state.team[idx];
         state.team[idx] = tmp;
@@ -276,6 +395,7 @@
   }
 
   document.getElementById('btn-add-member').addEventListener('click', function () {
+    if (!Array.isArray(state.team)) state.team = [];
     state.team.push({
       name: { ru: 'Новый сотрудник', hy: 'Նոր աշխատակից', en: 'New team member' },
       role: { ru: 'Менеджер таксопарка', hy: 'Տաքսոպարկի մենեջեր', en: 'Fleet manager' },
@@ -295,64 +415,67 @@
     });
   });
 
-  function downloadJson() {
-    syncStateFromContacts();
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'site-config.json';
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-    showStatus('site-config.json ֆայլը ներբեռնվեց։ Տեղադրիր data/ պանակում և արա git push։', 'ok');
-  }
+  async function loadConfigFromGitHub() {
+    const apiUrl =
+      'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO +
+      '/contents/' + CONFIG_PATH + '?ref=' + GH_BRANCH + '&t=' + Date.now();
+    try {
+      const res = await fetch(apiUrl, { headers: ghHeaders(session.token), cache: 'no-store' });
+      if (res.ok) {
+        const meta = await res.json();
+        const parsed = JSON.parse(fromBase64Utf8(meta.content));
+        state = parsed;
+        syncInputsFromState();
+        setStatus(els.status, 'Տվյալները բեռնվեցին ուղիղ GitHub-ից։', 'ok');
+        return;
+      }
+    } catch (_) {}
 
-  function toBase64Utf8(str) {
-    return btoa(unescape(encodeURIComponent(str)));
+    // Fallback to local site-config.json
+    try {
+      const localRes = await fetch('../../../' + CONFIG_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+      if (localRes.ok) {
+        state = await localRes.json();
+      }
+    } catch (_) {}
+    syncInputsFromState();
   }
 
   async function publishToGitHub() {
-    syncStateFromContacts();
-    const owner = els.ghOwner.value.trim();
-    const repo = els.ghRepo.value.trim();
-    const branch = els.ghBranch.value.trim() || 'main';
-    const token = els.ghToken.value.trim();
-
-    if (!token) {
-      document.querySelector('.tab[data-tab="publish"]').click();
-      showStatus('Մուտքագրիր քո GitHub Personal Access Token-ը, որ կարողանամ ուղիղ պահպանել կայքում։', 'info');
-      els.ghToken.focus();
+    if (!session.token) {
+      showLogin();
       return;
     }
 
-    saveGhPrefs();
-    document.querySelector('.tab[data-tab="publish"]').click();
-    showStatus('Պահպանում եմ GitHub-ում...', 'info');
+    syncStateFromContacts();
+    showToast('Պահպանում եմ ուղիղ GitHub-ում...', 'info');
+    setStatus(els.status, 'Պահպանում եմ փոփոխությունները GitHub-ում...', 'info');
 
-    const apiUrl = 'https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/contents/data/site-config.json';
-    const headers = {
-      Authorization: 'token ' + token,
-      Accept: 'application/vnd.github+json',
-      'Content-Type': 'application/json'
-    };
+    const apiUrl =
+      'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO +
+      '/contents/' + CONFIG_PATH;
 
     try {
       let sha = null;
-      const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(branch), { headers: headers });
+      const getRes = await fetch(apiUrl + '?ref=' + GH_BRANCH + '&t=' + Date.now(), {
+        headers: ghHeaders(session.token),
+        cache: 'no-store'
+      });
       if (getRes.ok) {
         const meta = await getRes.json();
         sha = meta.sha;
       }
 
       const payload = {
-        message: 'update site config from admin panel',
+        message: 'admin update by ' + session.loginName,
         content: toBase64Utf8(JSON.stringify(state, null, 2) + '\n'),
-        branch: branch
+        branch: GH_BRANCH
       };
       if (sha) payload.sha = sha;
 
       const putRes = await fetch(apiUrl, {
         method: 'PUT',
-        headers: headers,
+        headers: ghHeaders(session.token),
         body: JSON.stringify(payload)
       });
 
@@ -361,30 +484,51 @@
         throw new Error(err.message || ('HTTP ' + putRes.status));
       }
 
-      showStatus('Պատրաստ է․ փոփոխությունները ուղարկվեցին GitHub։ 1–2 րոպեից կթարմանան artsakhpark.com-ում։', 'ok');
+      const now = new Date().toLocaleTimeString('hy-AM');
+      const okMsg = 'Պահպանված է (' + now + ')։ 30–90 վայրկյանից կթարմանա artsakhpark.com-ում։';
+      setStatus(els.status, okMsg, 'ok');
+      showToast(okMsg, 'ok');
     } catch (e) {
-      showStatus('Սխալ պահպանելիս՝ ' + e.message, 'err');
+      const errMsg = 'Սխալ պահպանելիս՝ ' + e.message;
+      setStatus(els.status, errMsg, 'err');
+      showToast(errMsg, 'err');
     }
   }
 
-  document.getElementById('btn-download').addEventListener('click', downloadJson);
-  document.getElementById('btn-download-top').addEventListener('click', downloadJson);
-  document.getElementById('btn-publish').addEventListener('click', publishToGitHub);
-  document.getElementById('btn-publish-top').addEventListener('click', publishToGitHub);
-  document.getElementById('btn-reset').addEventListener('click', loadCurrentConfig);
-
-  function loadCurrentConfig() {
-    fetch('../../../data/site-config.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : DEFAULT_CONFIG; })
-      .then(function (cfg) {
-        state = cfg;
-        syncInputsFromState();
-      })
-      .catch(function () {
-        state = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-        syncInputsFromState();
-      });
+  function downloadJson() {
+    syncStateFromContacts();
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'site-config.json';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    showToast('site-config.json պահուստը ներբեռնվեց։', 'ok');
   }
 
-  loadCurrentConfig();
+  document.getElementById('btn-publish-top').addEventListener('click', publishToGitHub);
+  document.getElementById('btn-publish').addEventListener('click', publishToGitHub);
+  document.getElementById('btn-reload').addEventListener('click', function () {
+    loadConfigFromGitHub().then(function () {
+      showToast('Թարմացված է GitHub-ից։', 'ok');
+    });
+  });
+  document.getElementById('btn-download').addEventListener('click', downloadJson);
+
+  // Auto-resume saved session ONLY after live GitHub token verification
+  const saved = getSavedSession();
+  if (saved) {
+    loginUserInput.value = saved.loginName || '';
+    verifyGitHubToken(saved.token)
+      .then(function (ghUser) {
+        session = { loginName: saved.loginName || ghUser, token: saved.token, ghUser: ghUser };
+        enterApp();
+      })
+      .catch(function () {
+        clearSession();
+        showLogin();
+      });
+  } else {
+    showLogin();
+  }
 })();
