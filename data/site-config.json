@@ -1,0 +1,46 @@
+{
+  "contacts": {
+    "phone": "+79330931313",
+    "phoneDisplay": "+7 933 093 13 13",
+    "maxPhone": "+79330931313",
+    "maxDisplay": "+7 933 093 13 13",
+    "telegramHandle": "@Spec0001",
+    "telegramUrl": "https://t.me/Spec0001",
+    "city": {
+      "ru": "Саратов · работаем по всей России",
+      "hy": "Սարատով · աշխատում ենք ամբողջ Ռուսաստանում",
+      "en": "Saratov · operating across all of Russia"
+    },
+    "mapLat": 51.533562,
+    "mapLon": 46.034266,
+    "mapZoom": 11
+  },
+  "team": [
+    {
+      "name": {
+        "ru": "Овсеп Каграманян",
+        "hy": "Հովսեփ Ղահրամանյան",
+        "en": "Hovsep Kahramanyan"
+      },
+      "role": {
+        "ru": "Директор таксопарка «Арцах Парк»",
+        "hy": "«Արցախ Պարկ» տաքսոպարկի տնօրեն",
+        "en": "Director of Artsakh Park Taxi Park"
+      },
+      "photo": "images/director.jpg"
+    },
+    {
+      "name": {
+        "ru": "Нелли Белая",
+        "hy": "Նելլի Բելայա",
+        "en": "Nelli Belaya"
+      },
+      "role": {
+        "ru": "Специалист по обработке персональных данных",
+        "hy": "Անձնական տվյալների մշակման մասնագետ",
+        "en": "Personal data processing specialist"
+      },
+      "photo": "images/nelli.jpg"
+    }
+  ]
+}

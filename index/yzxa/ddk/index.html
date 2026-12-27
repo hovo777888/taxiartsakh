@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ադմին Պանել — Արցախ Արմենիա</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffcc00'/%3E%3Crect x='14' y='20' width='18' height='12' fill='%23111'/%3E%3Crect x='32' y='32' width='18' height='12' fill='%23111'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="admin.css?v=11">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="checker" aria-hidden="true"></span>
+        <div>
+          <h1>Արցախ Արմենիա · Ադմին Պանել</h1>
+          <small>Կոնտակտների, քարտեզի և թիմի կառավարում</small>
+        </div>
+      </div>
+      <div class="top-btns">
+        <a class="btn btn-sm" href="../../../" target="_blank" rel="noopener">↗ Բացել կայքը</a>
+        <button class="btn btn-sm" type="button" id="btn-download-top">↓ Ներբեռնել JSON</button>
+        <button class="btn btn-primary btn-sm" type="button" id="btn-publish-top">✓ Պահպանել կայքում</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs" role="tablist">
+      <button class="tab active" type="button" data-tab="contacts">Կոնտակտներ և քարտեզ</button>
+      <button class="tab" type="button" data-tab="team">Թիմի անձնակազմ</button>
+      <button class="tab" type="button" data-tab="publish">Պահպանել / GitHub</button>
+    </div>
+
+    <!-- Contacts Tab -->
+    <section class="panel active" id="tab-contacts">
+      <h2>Հեռախոսահամարներ և կոնտակտներ</h2>
+      <p class="panel-sub">Փոխիր տվյալները այստեղ․ փոփոխությունները կթարմանան բոլոր լեզուներում (`/`, `/ru/`, `/hy/`, `/en/`):</p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="c-phone">Հեռախոս (հղման համար՝ առանց բացատների)</label>
+          <input id="c-phone" type="text" placeholder="+79330931313">
+        </div>
+        <div class="field">
+          <label for="c-phoneDisplay">Հեռախոս (էկրանին երևացող տեսք)</label>
+          <input id="c-phoneDisplay" type="text" placeholder="+7 933 093 13 13">
+        </div>
+        <div class="field">
+          <label for="c-maxPhone">MAX համար (պատճենելու համար)</label>
+          <input id="c-maxPhone" type="text" placeholder="+79330931313">
+        </div>
+        <div class="field">
+          <label for="c-maxDisplay">MAX համար (էկրանին)</label>
+          <input id="c-maxDisplay" type="text" placeholder="+7 933 093 13 13">
+        </div>
+        <div class="field">
+          <label for="c-tgHandle">Telegram @անուն</label>
+          <input id="c-tgHandle" type="text" placeholder="@Spec0001">
+        </div>
+        <div class="field">
+          <label for="c-tgUrl">Telegram հղում</label>
+          <input id="c-tgUrl" type="url" placeholder="https://t.me/Spec0001">
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <h2>Քաղաքի տեքստը և քարտեզը</h2>
+      <p class="panel-sub">Քարտեզի մետկայի կոորդինատներն ու տեքստը՝ ըստ լեզուների։</p>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="c-city-ru">Տեքստ (RU)</label>
+          <input id="c-city-ru" type="text">
+        </div>
+        <div class="field">
+          <label for="c-city-hy">Տեքստ (HY)</label>
+          <input id="c-city-hy" type="text">
+        </div>
+        <div class="field">
+          <label for="c-city-en">Տեքստ (EN)</label>
+          <input id="c-city-en" type="text">
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div class="field">
+          <label for="c-lat">Լայնություն (Latitude)</label>
+          <input id="c-lat" type="number" step="any" placeholder="51.533562">
+        </div>
+        <div class="field">
+          <label for="c-lon">Երկայնություն (Longitude)</label>
+          <input id="c-lon" type="number" step="any" placeholder="46.034266">
+        </div>
+        <div class="field">
+          <label for="c-zoom">Քարտեզի մոտեցում (Zoom)</label>
+          <input id="c-zoom" type="number" min="4" max="18" placeholder="11">
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Tab -->
+    <section class="panel" id="tab-team">
+      <div class="team-head">
+        <div>
+          <h2>Թիմի անձնակազմ</h2>
+          <p class="panel-sub" style="margin-bottom:0">Ավելացրու նոր աշխատակից, բեռնիր նկար, փոխիր անունն ու պաշտոնը 3 լեզվով կամ հեռացրու։</p>
+        </div>
+        <button class="btn btn-primary" type="button" id="btn-add-member">+ Ավելացնել աշխատակից</button>
+      </div>
+      <div class="team-list" id="team-list"></div>
+    </section>
+
+    <!-- Publish Tab -->
+    <section class="panel" id="tab-publish">
+      <h2>Պահպանել փոփոխությունները կայքում</h2>
+      <p class="panel-sub">GitHub Pages-ի անվտանգության համար գաղտնաբառ չի պահվում կոդի մեջ․ կայքում ուղիղ պահպանելու համար մուտքագրիր քո GitHub Personal Access Token-ը (միայն <code>repo</code> իրավունքով)։</p>
+
+      <div class="info-box">
+        <strong>Ինչպես ստանալ Token մեկ անգամ․</strong> GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token → նշիր <code>repo</code> → պատճենիր և դիր ներքևում։ Տվյալը պահվում է միայն քո բրաուզերում և երբեք չի երևում ուրիշներին։
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="gh-owner">GitHub Owner</label>
+          <input id="gh-owner" type="text" value="hovo777888">
+        </div>
+        <div class="field">
+          <label for="gh-repo">Repository</label>
+          <input id="gh-repo" type="text" value="taxiartsakh">
+        </div>
+        <div class="field">
+          <label for="gh-branch">Branch</label>
+          <input id="gh-branch" type="text" value="main">
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:16px">
+        <label for="gh-token">GitHub Personal Access Token</label>
+        <input id="gh-token" type="password" placeholder="ghp_...">
+      </div>
+
+      <div class="publish-actions">
+        <button class="btn btn-primary" type="button" id="btn-publish">✓ Պահպանել ուղիղ GitHub-ում</button>
+        <button class="btn" type="button" id="btn-download">↓ Ներբեռնել site-config.json</button>
+        <button class="btn" type="button" id="btn-reset">↺ Վերականգնել ընթացիկը</button>
+      </div>
+
+      <div class="status" id="status-box" role="status"></div>
+
+      <label style="display:block;font-size:12px;color:#9ca3af;margin-top:20px;font-weight:700;text-transform:uppercase;">JSON Նախադիտում (data/site-config.json)</label>
+      <textarea class="json-preview" id="json-preview" readonly></textarea>
+    </section>
+  </main>
+
+  <script src="admin.js?v=11"></script>
+</body>
+</html>
