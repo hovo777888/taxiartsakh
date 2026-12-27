@@ -44,9 +44,6 @@ svg {
   flex: none;
 }
 
-to { transform: scaleX(1); }
-}
-
 /* ===== Header & Hero ===== */
 .hero {
   background:
