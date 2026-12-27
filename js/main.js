@@ -2,8 +2,15 @@
 
 (function () {
   const PHONE_MAX = '+79330931313';
-  const splash = document.getElementById('splash');
+  const lang = (document.documentElement.lang || 'ru').toLowerCase().slice(0, 2);
 
+  const MESSAGES = {
+    ru: 'Найдите нас в MAX по номеру ' + PHONE_MAX + ' (номер скопирован)',
+    hy: 'Գտեք մեզ MAX-ում՝ ' + PHONE_MAX + ' համարով (համարը պատճենվեց)',
+    en: 'Find us on MAX using ' + PHONE_MAX + ' (number copied)'
+  };
+
+  const splash = document.getElementById('splash');
   function hideSplash() {
     if (splash && !splash.classList.contains('hide')) {
       splash.classList.add('hide');
@@ -33,7 +40,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       toast.classList.remove('show');
-    }, 3200);
+    }, 3400);
   }
 
   document.querySelectorAll('.max').forEach(function (link) {
@@ -42,7 +49,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(PHONE_MAX).catch(function () {});
       }
-      showToast('Найдите нас в MAX по номеру ' + PHONE_MAX + ' (номер скопирован)');
+      showToast(MESSAGES[lang] || MESSAGES.ru);
     });
   });
 })();

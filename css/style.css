@@ -719,3 +719,116 @@ footer small {
     padding: 32px;
   }
 }
+
+
+/* ===== Language Switcher (inline SVG flags) ===== */
+.top-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.top a.lang-btn {
+  margin-left: 0;
+  width: auto;
+  height: 32px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--dark);
+  transition: background 0.18s, color 0.18s, transform 0.15s;
+}
+
+.top a.lang-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.top a.lang-btn.active {
+  background: var(--dark);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.flag-icon {
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+  display: block;
+  flex: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+
+.top a.call-btn {
+  margin-left: 0;
+  width: 38px;
+  height: 38px;
+}
+
+@media (max-width: 480px) {
+  .top {
+    gap: 8px;
+  }
+
+  .flag {
+    width: 40px;
+    height: 24px;
+  }
+
+  .top small {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .top b {
+    font-size: 15px;
+  }
+
+  .top-actions {
+    gap: 6px;
+  }
+
+  .top a.lang-btn {
+    height: 28px;
+    padding: 0 6px;
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  .flag-icon {
+    width: 15px;
+    height: 10px;
+  }
+
+  .top a.call-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 370px) {
+  .top a.lang-btn span {
+    display: none;
+  }
+
+  .top a.lang-btn {
+    padding: 0 6px;
+  }
+}
