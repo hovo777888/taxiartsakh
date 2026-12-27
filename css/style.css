@@ -44,79 +44,7 @@ svg {
   flex: none;
 }
 
-/* ===== Splash Screen (full image, never cropped) ===== */
-#splash {
-  position: fixed;
-  inset: 0;
-  z-index: 99;
-  background: radial-gradient(circle at 50% 45%, #262010 0%, #121212 58%, #090909 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(12px, 3vh, 28px);
-  cursor: pointer;
-  animation: splashOut 0.45s 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-#splash.hide {
-  animation: splashOut 0.25s ease forwards !important;
-}
-
-.splash-card {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 100%;
-  max-height: 100%;
-  border-radius: clamp(16px, 3vw, 26px);
-  overflow: hidden;
-  background: #0f0f0f;
-  border: 1px solid rgba(255, 204, 0, 0.35);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7), 0 0 65px rgba(255, 204, 0, 0.16);
-  animation: splashIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.splash-card img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: min(92vw, 460px);
-  max-height: min(88vh, 820px);
-  object-fit: contain;
-}
-
-.splash-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-}
-
-.splash-bar i {
-  display: block;
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, var(--yellow), var(--accent));
-  transform-origin: left;
-  animation: splashLoad 2s linear both;
-}
-
-@keyframes splashIn {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes splashOut {
-  to { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(1.03); }
-}
-
-@keyframes splashLoad {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+to { transform: scaleX(1); }
 }
 
 /* ===== Header & Hero ===== */
@@ -296,14 +224,14 @@ h1 {
   right: -5%;
   bottom: 13%;
   width: 88%;
-  animation: inR 1.3s 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: inR 1.2s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .sc {
   left: 2%;
   bottom: 4%;
   width: 42%;
-  animation: inL 1.3s 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: inL 1.2s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .scene img {
@@ -314,11 +242,11 @@ h1 {
 
 .car .idle {
   position: relative;
-  animation: bob 0.5s 3.6s ease-in-out infinite alternate;
+  animation: bob 0.5s 1.4s ease-in-out infinite alternate;
 }
 
 .sc .idle {
-  animation: ride 1.4s 4s ease-in-out infinite alternate;
+  animation: ride 1.4s 1.7s ease-in-out infinite alternate;
   transform-origin: 50% 100%;
 }
 
@@ -330,7 +258,7 @@ h1 {
   background: radial-gradient(#ffffff 0 8%, rgba(255, 255, 255, 0.8) 20%, rgba(255, 255, 255, 0) 68%);
   transform: translate(-50%, -50%);
   opacity: 0;
-  animation: blink 3.5s 3.6s infinite;
+  animation: blink 3.5s 1.4s infinite;
 }
 
 .l1 { left: 4%; top: 49%; }

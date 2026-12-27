@@ -10,20 +10,6 @@
     en: 'Find us on MAX using ' + PHONE_MAX + ' (number copied)'
   };
 
-  const splash = document.getElementById('splash');
-  function hideSplash() {
-    if (splash && !splash.classList.contains('hide')) {
-      splash.classList.add('hide');
-    }
-  }
-
-  if (splash) {
-    splash.addEventListener('click', hideSplash);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') hideSplash();
-    });
-  }
-
   let toastTimer = null;
   function showToast(text) {
     let toast = document.getElementById('max-toast');
