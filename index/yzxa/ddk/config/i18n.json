@@ -2,16 +2,16 @@
   "pageTitle": "Ադմին Պանել — Արցախ Արմենիա",
   "brandTitle": "Արցախ Արմենիա",
   "brandSub": "Ադմին Պանելի մուտք",
-  "loginDesc": "Մուտքագրիր ցանկացած լոգին, իսկ որպես գաղտնաբառ՝ քո GitHub Personal Access Token-ը (repo իրավունքով)։ Մուտքը ստուգվում է ուղիղ GitHub-ով։",
+  "loginDesc": "Մուտքագրիր քո լոգինն ու գաղտնաբառը՝ կառավարման վահանակ մուտք գործելու համար։",
   "loginLabel": "Լոգին",
   "loginPlaceholder": "admin",
-  "tokenLabel": "Գաղտնաբառ (GitHub Token)",
+  "tokenLabel": "Գաղտնաբառ (Token)",
   "tokenPlaceholder": "ghp_...",
   "remember": "Հիշել մուտքը այս սարքում",
   "loginBtn": "Մուտք գործել",
   "checking": "Ստուգում եմ մուտքը GitHub-ի միջոցով...",
   "dashboardTitle": "Արցախ Արմենիա · Ադմին Պանել",
-  "liveBadge": "GitHub Live",
+  "liveBadge": "Առցանց",
   "siteBtn": "↗ Կայք",
   "saveTopBtn": "✓ Պահպանել կայքում",
   "logoutBtn": "Դուրս գալ",
@@ -46,5 +46,33 @@
       "hy": "Տաքսոպարկի մենեջեր",
       "en": "Fleet manager"
     }
+  },
+  "headings": {
+    "contacts": "Հեռախոսահամարներ և կոնտակտներ",
+    "contactsSub": "Փոխիր կոնտակտներն ու պահպանիր կայքում։",
+    "map": "Քաղաքի տեքստը և քարտեզը",
+    "team": "Թիմի անձնակազմ",
+    "teamSub": "Ավելացրու, խմբագրիր կամ հեռացրու թիմի անդամներին։",
+    "publish": "Պահպանել փոփոխությունները"
+  },
+  "labels": {
+    "phone": "Հեռախոս (հղում)",
+    "phoneDisplay": "Հեռախոս (ցուցադրում)",
+    "maxPhone": "MAX (պատճենում)",
+    "maxDisplay": "MAX (ցուցադրում)",
+    "tgHandle": "Telegram @անուն",
+    "tgUrl": "Telegram հղում",
+    "cityRu": "Տեքստ (RU)",
+    "cityHy": "Տեքստ (HY)",
+    "cityEn": "Տեքստ (EN)",
+    "lat": "Latitude",
+    "lon": "Longitude",
+    "zoom": "Zoom"
+  },
+  "buttons": {
+    "addMember": "+ Ավելացնել աշխատակից",
+    "publish": "✓ Պահպանել կայքում հիմա",
+    "reload": "↻ Թարմացնել",
+    "download": "↓ Ներբեռնել պահուստ"
   }
 }
