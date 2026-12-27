@@ -1,0 +1,11 @@
+{
+  "owner": "hovo777888",
+  "repo": "taxiartsakh",
+  "branch": "main",
+  "configPath": "data/site-config.json",
+  "storageKey": "ap_admin_session_v2",
+  "defaultFallbackPhoto": "images/director.jpg",
+  "maxPhotoSide": 480,
+  "photoQuality": 0.84,
+  "siteRoot": "../../../"
+}

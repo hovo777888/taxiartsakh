@@ -1,0 +1,50 @@
+{
+  "pageTitle": "Ադմին Պանել — Արցախ Արմենիա",
+  "brandTitle": "Արցախ Արմենիա",
+  "brandSub": "Ադմին Պանելի մուտք",
+  "loginDesc": "Մուտքագրիր ցանկացած լոգին, իսկ որպես գաղտնաբառ՝ քո GitHub Personal Access Token-ը (repo իրավունքով)։ Մուտքը ստուգվում է ուղիղ GitHub-ով։",
+  "loginLabel": "Լոգին",
+  "loginPlaceholder": "admin",
+  "tokenLabel": "Գաղտնաբառ (GitHub Token)",
+  "tokenPlaceholder": "ghp_...",
+  "remember": "Հիշել մուտքը այս սարքում",
+  "loginBtn": "Մուտք գործել",
+  "checking": "Ստուգում եմ մուտքը GitHub-ի միջոցով...",
+  "dashboardTitle": "Արցախ Արմենիա · Ադմին Պանել",
+  "liveBadge": "GitHub Live",
+  "siteBtn": "↗ Կայք",
+  "saveTopBtn": "✓ Պահպանել կայքում",
+  "logoutBtn": "Դուրս գալ",
+  "tabs": {
+    "contacts": "Կոնտակտներ և քարտեզ",
+    "team": "Թիմի անձնակազմ",
+    "publish": "Պահպանել / Տվյալներ"
+  },
+  "messages": {
+    "emptyLogin": "Լրացրու լոգինն ու GitHub Token-ը։",
+    "badToken": "GitHub Token-ը սխալ է կամ ժամկետանց է։",
+    "noRepo": "Այս Token-ը հասանելիություն չունի պահոցին։",
+    "noPush": "Token-ին անհրաժեշտ է գրելու իրավունք (repo)։",
+    "welcome": "Բարի գալուստ։ Միացված է GitHub-ին։",
+    "logout": "Դուրս եկար ադմին պանելից։",
+    "loaded": "Տվյալները բեռնվեցին ուղիղ GitHub-ից։",
+    "reloaded": "Թարմացված է GitHub-ից։",
+    "saving": "Պահպանում եմ փոփոխությունները GitHub-ում...",
+    "saved": "Պահպանված է։ 30–90 վայրկյանից կթարմանա կայքում։",
+    "saveError": "Սխալ պահպանելիս՝ ",
+    "backupDone": "site-config.json պահուստը ներբեռնվեց։",
+    "teamEmpty": "Թիմի ցուցակը դատարկ է․ սեղմիր «+ Ավելացնել աշխատակից»։"
+  },
+  "newMember": {
+    "name": {
+      "ru": "Новый сотрудник",
+      "hy": "Նոր աշխատակից",
+      "en": "New team member"
+    },
+    "role": {
+      "ru": "Менеджер таксопарка",
+      "hy": "Տաքսոպարկի մենեջեր",
+      "en": "Fleet manager"
+    }
+  }
+}
