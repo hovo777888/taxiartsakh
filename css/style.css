@@ -905,3 +905,53 @@ footer a.lang-btn.active {
   background: var(--accent);
   color: var(--dark);
 }
+
+
+/* ===== Footer Real Map Pin & Interactive Saratov Map ===== */
+.foot-map {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 28vw, 320px);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 204, 0, 0.28);
+  background: #1a1a1a;
+  margin-bottom: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.foot-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: contrast(1.04) saturate(0.95);
+}
+
+.city-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #e5e5e5;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.city-pin {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(255, 204, 0, 0.14);
+  border: 1px solid rgba(255, 204, 0, 0.45);
+  color: var(--accent);
+}
+
+.city-pin svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
